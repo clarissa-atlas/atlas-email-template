@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Create your Atlas email signature and copy it into Gmail.">
+<title>Atlas — Email signature generator</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#151617;background:#f3f3f0;font-synthesis:none;--line:#d4d5d0;--muted:#666963}
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit}a{color:inherit}button,a,input{outline-offset:4px}button{cursor:pointer}
+header{border-bottom:1px solid var(--line);background:#fff}.shell{max-width:1240px;margin:auto;padding:0 44px}
+header .shell{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}header img{width:114px;height:auto;display:block}header span{font-size:13px;color:#656861}
+main{padding-top:54px!important;padding-bottom:56px!important}h1{font-size:clamp(32px,4.5vw,54px);font-weight:500;line-height:1.06;letter-spacing:-.045em;margin:0 0 16px}p{line-height:1.55} .intro{font-size:17px;color:var(--muted);margin:0 0 36px;max-width:650px}
+.workspace{display:grid;grid-template-columns:minmax(280px,.87fr) minmax(0,1.4fr);border:1px solid var(--line);background:white;min-height:490px}.form-panel{padding:30px 32px 32px;border-right:1px solid var(--line)}.preview-panel{padding:30px 32px 32px;display:flex;flex-direction:column;min-width:0}.panel-heading{font-size:20px;letter-spacing:-.025em;font-weight:600;margin:0 0 27px}.field{margin-bottom:19px}label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}label small{font-size:12px;font-weight:400;color:var(--muted);margin-left:5px}input{width:100%;color:#151617;background:#fff;border:1px solid #c9ccc5;border-radius:3px;padding:12px;min-height:46px;font-size:15px}input:focus{border-color:#2e392d;outline:2px solid #a8b6a3}input::placeholder{color:#8a8c87}
+.actions{display:flex;gap:10px;align-items:center;margin-top:25px}button{border:0;border-radius:3px;background:#23371f;color:white;font-weight:600;min-height:48px;padding:12px 16px}#copy{flex:1;display:flex;align-items:center;justify-content:center;gap:10px}button:hover{background:#344d2d}button:active{transform:translateY(1px)}button svg{width:17px;height:17px;flex-shrink:0}.secondary{background:white;color:#151617;border:1px solid var(--line);font-weight:500}.secondary:hover{background:#f3f4f0}
+.preview-header{display:flex;align-items:center;justify-content:space-between;gap:10px}.preview-header .panel-heading{margin-bottom:0}.live{font-size:12px;color:#656861;display:flex;align-items:center;gap:6px}.live:before{content:"";width:6px;height:6px;border-radius:50%;background:#56754d}.preview-area{background:#f3f3f0;border:1px solid #e2e3de;margin-top:24px;padding:48px 22px;display:flex;justify-content:center;align-items:center;flex:1;min-height:250px;overflow-x:auto}.email-paper{min-width:100%;padding:25px 18px;background:white;box-shadow:0 2px 10px #1516170a;overflow-x:auto;display:flex;align-items:center;min-height:148px}.signature{max-width:100%;min-width:fit-content}.note{font-size:13px;color:var(--muted);margin:16px 0 0}.status{min-height:23px;font-size:13px;margin:11px 0 0;color:#426137;line-height:1.45}.status.error{color:#923d2b}
+.install{margin-top:26px;border:1px solid var(--line);background:white;padding:30px 32px}.install h2{margin:0 0 20px;font-size:22px;font-weight:600;letter-spacing:-.025em}.install-grid{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}.steps{margin:0;padding:0;list-style:none;counter-reset:step}.steps li{counter-increment:step;display:flex;gap:13px;line-height:1.5;margin-bottom:12px;font-size:15px}.steps li:before{content:counter(step);color:#4c5149;border:1px solid var(--line);display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;font-size:12px}.steps li:last-child{margin-bottom:0}.gmail-link{display:inline-flex;align-items:center;min-height:44px;padding:11px 15px;border:1px solid var(--line);text-decoration:none;border-radius:3px;font-weight:600;font-size:14px}.gmail-link:hover{background:#f4f4f1}details{border-top:1px solid var(--line);padding-top:18px;margin-top:22px;font-size:14px}summary{cursor:pointer;font-weight:600}details p{color:var(--muted);font-size:14px;margin:12px 0}details a{font-weight:600}footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:12px}
+@media(max-width:920px){.shell{padding-left:24px;padding-right:24px}.workspace{grid-template-columns:1fr}.form-panel{border-right:0;border-bottom:1px solid var(--line)}.preview-area{flex:none;min-height:220px}.preview-panel{min-height:340px}.email-paper{min-width:0;width:100%;justify-content:center}.install-grid{grid-template-columns:1fr}}
+@media(max-width:540px){header .shell{height:62px}header img{width:97px}header span{font-size:11px}.shell{padding-left:16px;padding-right:16px}main{padding-top:35px!important}.intro{margin-bottom:24px}.form-panel,.preview-panel,.install{padding:23px 19px}.preview-area{justify-content:flex-start;padding:16px 0}.email-paper{padding:17px 12px;justify-content:flex-start;min-width:fit-content}.preview-panel{min-height:0}.install{margin-top:20px}.actions{margin-top:22px}}
+</style>
+</head>
+<body>
+<header><div class="shell"><img src="atlas-logo.png" alt="Atlas"><span>Brand resources</span></div></header>
+<main class="shell">
+<h1>Email Template</h1>
+<p class="intro">Enter your contact details below to create your Atlas email signature</p>
+<section class="workspace" aria-label="Signature editor">
+<div class="form-panel">
+<h2 class="panel-heading">Your details</h2>
+<form id="form">
+<div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" placeholder="Your Name" required maxlength="80"></div>
+<div class="field"><label for="title">Job title</label><input id="title" name="title" autocomplete="organization-title" placeholder="Your Title" required maxlength="100"></div>
+<div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@atlasmotion.com" required maxlength="120"></div>
+<div class="field"><label for="phone">Phone number <small>Optional</small></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555-123-4567" maxlength="40"></div>
+<div class="actions"><button id="copy" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy signature</span></button><button type="reset" class="secondary">Reset</button></div>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+</form>
+</div>
+<div class="preview-panel">
+<div class="preview-header"><h2 class="panel-heading">Signature preview</h2><span class="live">Live preview</span></div>
+<div class="preview-area"><div class="email-paper"><div id="signature" class="signature" aria-label="Email signature"></div></div></div>
+<p class="note">The logo, divider, typography and spacing are fixed. Only your contact details change. The phone number and separator are hidden when the phone field is blank.</p>
+</div>
+</section>
+<section class="install" aria-labelledby="install-heading">
+<h2 id="install-heading">Add your signature to Gmail</h2>
+<div class="install-grid"><ol class="steps">
+<li><span>Complete your details and select <strong>Copy signature</strong>.</span></li>
+<li><span>In Gmail, open <strong>Settings → See all settings</strong>.</span></li>
+<li><span>In the General tab, find Signature and create a new signature named “Atlas”.</span></li>
+<li><span>Click inside the signature editor and paste using <strong>⌘V</strong> (Mac) or <strong>Ctrl+V</strong> (Windows).</span></li>
+<li><span>Choose the new signature for new emails and replies, then save your changes.</span></li>
+</ol><a class="gmail-link" href="https://mail.google.com/mail/u/0/#settings/general" target="_blank" rel="noopener noreferrer">Open Gmail settings</a></div>
+<details><summary>Logo not appearing after pasting?</summary><p>Some Gmail or browser settings remove pasted images. Download the exact Atlas logo below, place the cursor in the left cell of the signature, and use Gmail's Insert image button to upload it if available. Use the original image size (171 × 60 px). Send yourself a test email to verify the result.</p>
+<p>If Gmail removes the table formatting, insert the logo and contact details into a two-column table in Google Docs, then copy that table into Gmail. Keep the outside borders white and the center divider gray.</p>
+<p><a href="atlas-signature-logo.png" download="atlas-signature-logo.png">Download Atlas logo (PNG)</a> &nbsp;·&nbsp; <a href="https://support.google.com/mail/answer/8395" target="_blank" rel="noopener noreferrer">Gmail signature help</a></p></details>
+</section>
+</main>
+<footer><div class="shell">Atlas Motion Systems</div></footer>
+<script src="app.js"></script>
+</body></html>

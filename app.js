@@ -9,6 +9,11 @@ const copy = document.getElementById('copy');
 const fields = ['name', 'title', 'email', 'phone'];
 const logo = new URL('atlas-logo.png', document.baseURI).href;
 
+// Explicitly make title and phone optional.
+document.getElementById('title').removeAttribute('required');
+document.getElementById('title').removeAttribute('placeholder');
+document.getElementById('phone').removeAttribute('required');
+
 const esc = value => String(value).replace(
   /[&<>"']/g,
   c => ({
@@ -21,50 +26,73 @@ const esc = value => String(value).replace(
 );
 
 const read = () => Object.fromEntries(
-  fields.map(id => [id, document.getElementById(id).value.trim()])
+  fields.map(id => [
+    id,
+    document.getElementById(id).value.trim()
+  ])
 );
 
 function getSignature(values) {
   const name = values.name || 'Your Name';
-  const title = values.title || '';
+  const title = (values.title || '').trim();
   const email = values.email || 'name@atlasmotion.com';
-  const phone = values.phone || '';
+  const phone = (values.phone || '').trim();
 
+  // Adjust logo height to match the number of information rows.
   const logoHeight = title ? 60 : 45;
   const logoWidth = title ? 171 : 128;
 
-  const link = 'font-family:Arial,Helvetica,sans-serif;color:#000000;text-decoration:none;font-size:12px;line-height:15px;';
+  const link =
+    'font-family:Arial,Helvetica,sans-serif;color:#000000;text-decoration:none;font-size:12px;line-height:15px;';
 
-  const emailHref = 'mailto:' + encodeURIComponent(email).replace(/%40/g, '@');
+  const emailHref =
+    'mailto:' + encodeURIComponent(email).replace(/%40/g, '@');
+
   const tel = phone.replace(/[^+0-9]/g, '');
+
+  // Only create a title row when a title is entered.
+  const titleRow = title
+    ? '<div style="line-height:15px;">' + esc(title) + '</div>'
+    : '';
+
+  // Only show the phone number and separator when entered.
+  const phoneSection = phone
+    ? '<span style="white-space:nowrap;">&nbsp;|&nbsp;' +
+      (tel
+        ? '<a href="tel:' + esc(tel) + '" style="' + link + '">' +
+          esc(phone) + '</a>'
+        : esc(phone)) +
+      '</span>'
+    : '';
 
   return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#000000;font-size:12px;line-height:15px;"><tbody><tr>' +
 
     '<td valign="middle" style="vertical-align:middle;padding:0 18px 0 0;border-right:1px solid #A0A0A0;">' +
 
-    '<img src="' + logo + '" alt="Atlas" width="' + logoWidth + '" height="' + logoHeight + '" style="display:block;width:' + logoWidth + 'px;height:' + logoHeight + 'px;border:0;outline:none;text-decoration:none;"></td>' +
+    '<img src="' + logo +
+    '" alt="Atlas" width="' + logoWidth +
+    '" height="' + logoHeight +
+    '" style="display:block;width:' + logoWidth +
+    'px;height:' + logoHeight +
+    'px;border:0;outline:none;text-decoration:none;"></td>' +
 
     '<td valign="middle" style="vertical-align:middle;padding:0 0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:15px;color:#000000;">' +
 
-    '<div style="font-weight:700;line-height:15px;font-size:12px;">' + esc(name) + '</div>' +
+    '<div style="font-weight:700;line-height:15px;font-size:12px;">' +
+    esc(name) + '</div>' +
 
-    (title
-      ? '<div style="line-height:15px;">' + esc(title) + '</div>'
-      : '') +
+    titleRow +
 
-    '<div style="line-height:15px;"><a href="' + esc(emailHref) + '" style="' + link + '">' + esc(email) + '</a>' +
+    '<div style="line-height:15px;"><a href="' +
+    esc(emailHref) + '" style="' + link + '">' +
+    esc(email) + '</a>' +
 
-    (phone
-      ? '<span style="white-space:nowrap;">&nbsp;|&nbsp;' +
-        (tel
-          ? '<a href="tel:' + esc(tel) + '" style="' + link + '">' + esc(phone) + '</a>'
-          : esc(phone)) +
-        '</span>'
-      : '') +
+    phoneSection +
 
     '</div>' +
 
-    '<div style="line-height:15px;"><a href="https://atlasmotion.com" style="' + link + 'text-decoration:underline;">www.atlasmotion.com</a></div>' +
+    '<div style="line-height:15px;"><a href="https://atlasmotion.com" style="' +
+    link + 'text-decoration:underline;">www.atlasmotion.com</a></div>' +
 
     '</td></tr></tbody></table>';
 }
@@ -129,6 +157,7 @@ form.addEventListener('submit', async event => {
 
   const v = read();
 
+  // Only name and email are required.
   if (!v.name || !v.email) {
     feedback('Please enter your name and email.', true);
     return;
@@ -167,7 +196,6 @@ form.addEventListener('submit', async event => {
         true
       );
     }
-
   } finally {
     copy.disabled = false;
   }
